@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Mate</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      background-color: #444;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+    }
+    .container {
+      padding: 2rem;
+    }
+    .notes, .quiz, .timer {
+      background-color: #fff;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background-color: #333;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+    #timerDisplay {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Study Mate</h1>
+  </header>
+  <nav>
+    <a href="#notes">Notes</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#timer">Timer</a>
+  </nav>
+  <div class="container">
+    <div id="notes" class="notes">
+      <h2>Notes Section</h2>
+      <textarea id="noteText" rows="5" cols="50" placeholder="Write your notes here..."></textarea><br>
+      <button onclick="saveNote()">Save Note</button>
+      <h3>Saved Notes:</h3>
+      <div id="savedNotes"></div>
+    </div>
+
+    <div id="quiz" class="quiz">
+      <h2>Quiz Section</h2>
+      <p id="question"></p>
+      <input type="text" id="answer" placeholder="Your answer">
+      <button onclick="checkAnswer()">Submit</button>
+      <p id="result"></p>
+    </div>
+
+    <div id="timer" class="timer">
+      <h2>Study Timer</h2>
+      <div id="timerDisplay">25:00</div>
+      <button id="startTimer" onclick="startTimer()">Start</button>
+      <button id="pauseTimer" onclick="pauseTimer()" disabled>Pause</button>
+      <button id="resetTimer" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+
+  <script>
+    // Notes Section
+    let notes = [];
+
+    function saveNote() {
+      const noteText = document.getElementById("noteText").value;
+      if (noteText) {
+        notes.push(noteText);
+        document.getElementById("savedNotes").innerHTML += <p>${noteText}</p>;
+        document.getElementById("noteText").value = "";
+      }
+    }
+
+    // Quiz Section
+    const questions = [
+      { question: "What is the capital of France?", answer: "Paris" },
+      { question: "What is 2 + 2?", answer: "4" },
+      { question: "What is the largest planet in our solar system?", answer: "Jupiter" }
+    ];
+    let currentQuestion = 0;
+
+    function loadQuestion() {
+      document.getElementById("question").textContent = questions[currentQuestion].question;
+    }
+
+    function checkAnswer() {
+      const userAnswer = document.getElementById("answer").value;
+      const correctAnswer = questions[currentQuestion].answer;
+      const resultElement = document.getElementById("result");
+
+      if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+        resultElement.textContent = "Correct!";
+        resultElement.style.color = "green";
+      } else {
+        resultElement.textContent = Wrong! Correct answer: ${correctAnswer};
+        resultElement.style.color = "red";
+      }
+
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("question").textContent = "Quiz completed!";
+        document.getElementById("answer").style.display = "none";
+        document.querySelector(".quiz button").style.display = "none";
+      }
+      document.getElementById("answer").value = "";
+    }
+
+    loadQuestion();
+
+    // Timer Section
+    let timer;
+    let timeLeft = 25 * 60; // 25 minutes in seconds
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById("timerDisplay").textContent = ${minutes}:${seconds < 10 ? '0' : ''}${seconds};
+    }
+
+    function startTimer() {
+      timer = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timer);
+          alert("Time's up!");
+        }
+      }, 1000);
+
+      document.getElementById("startTimer").disabled = true;
+      document.getElementById("pauseTimer").disabled = false;
+    }
+
+    function pauseTimer() {
+      clearInterval(timer);
+      document.getElementById("startTimer").disabled = false;
+      document.getElementById("pauseTimer").disabled = true;
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 25 * 60;
+      updateTimerDisplay();
+      document.getElementById("startTimer").disabled = false;
+      document.getElementById("pauseTimer").disabled = true;
+    }
+
+    updateTimerDisplay();
+  </script>
+</body>
+</html>

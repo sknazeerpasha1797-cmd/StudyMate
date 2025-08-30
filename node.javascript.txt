@@ -1,0 +1,44 @@
+// Navigation functionality
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('nav ul li a');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    // Remove active classes from all links and sections
+    navLinks.forEach(l => l.classList.remove('active'));
+    sections.forEach(section => section.classList.remove('active'));
+
+    // Add active class to the clicked link and corresponding section
+    link.classList.add('active');
+    const sectionId = link.id.replace('Btn', 'Section');
+    document.getElementById(sectionId).classList.add('active');
+  });
+});
+
+// Note saving functionality
+const saveNoteBtn = document.getElementById('saveNoteBtn');
+const noteInput = document.getElementById('noteInput');
+const notesDisplay = document.getElementById('notesDisplay');
+
+saveNoteBtn.addEventListener('click', () => {
+  const noteText = noteInput.value.trim();
+  if (noteText) {
+    const noteDiv = document.createElement('div');
+    noteDiv.classList.add('note');
+    noteDiv.textContent = noteText;
+    notesDisplay.appendChild(noteDiv);
+    noteInput.value = '';
+  }
+});
+
+// Contact form submission simulation
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formMessage.textContent = 'Thank you for reaching out! We will contact you soon.';
+  contactForm.reset();
+});
